@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1BCS305 &amp; 1BCSL306 — VTU 2025 Scheme DSA &amp; Lab Hub</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafd;
+      --text: #142033;
+      --muted: #52627a;
+      --primary: #163a70;
+      --primary-light: #2556a3;
+      --primary-soft: #e8effa;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f2;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --danger-bg: #fee2e2;
+      --danger-border: #dc2626;
+      --danger-text: #7f1d1d;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+      --border: #dbe3ef;
+      --shadow: 0 10px 28px rgba(20, 32, 51, 0.07);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #102a54 0%, #1d4b8f 65%, #0f766e 100%);
+      color: #ffffff;
+      padding: 20px 24px 0;
+      box-shadow: 0 4px 18px rgba(16, 42, 84, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .brand-title {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.84);
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 10px 10px 0 0;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .nav-tab.active {
+      background: var(--bg);
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .page-wrap {
+      max-width: 1220px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 365px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 750;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    select:focus, input[type="number"]:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary-light);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: #0b5c55;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--primary-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+
+    .paper-sheet {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    .paper-header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .paper-header h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .paper-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 16px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      background: #fcfdff;
+    }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .marks-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .q-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eef2f7;
+      color: #334155;
+    }
+
+    .answer-box {
+      margin-top: 10px;
+      padding: 14px 16px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--success-border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--success-text);
+      display: none;
+    }
+
+    .answer-box.show {
+      display: block;
+    }
+
+    .sol-section {
+      margin-bottom: 8px;
+    }
+
+    .sol-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sol-label {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.03em;
+      display: inline-block;
+      background: #dcfce7;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .quiz-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.93rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    .feedback-panel {
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 0.89rem;
+      display: none;
+    }
+
+    .feedback-panel.show {
+      display: block;
+    }
+
+    .feedback-panel.ok {
+      background: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-panel.bad {
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .update-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .update-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .cat-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .cat-syllabus { background: var(--primary-soft); color: var(--primary); }
+    .cat-exam { background: var(--warn-bg); color: var(--warn-text); }
+    .cat-lab { background: var(--accent-soft); color: var(--accent); }
+    .cat-portal { background: #ede9fe; color: #5b21b6; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .calc-result {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin-top: 8px;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .subtab-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .exp-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      background: #fcfdff;
+    }
+
+    .resource-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .res-link {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--surface-alt);
+    }
+
+    .res-link:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .note-box {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
+    }
+
+    @media print {
+      .topbar, .grid-2 > div:first-child, .btn-row, .no-print {
+        display: none !important;
+      }
+      .grid-2 {
+        display: block;
+      }
+      body {
+        background: #ffffff;
+      }
+      .paper-sheet {
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div>
+          <div class="brand-badge">VTU 2025 Scheme · Semester 3 · Theory (1BCS305) &amp; Lab (1BCSL306)</div>
+          <div class="brand-title">Data Structures &amp; Applications — VTU Exam &amp; Lab Hub</div>
+          <div class="brand-sub">Question Paper Generator (Simple / Medium / Hard · 4 / 5 / 10 Marks) · Interactive Quiz · Lab &amp; Rubrics · VTU Updates</div>
+        </div>
+        <div class="quick-pills">
+          <span class="pill">1BCS305: CIE 50 (IA 25 + CCA 25) + SEE 50</span>
+          <span class="pill">1BCSL306: CIE 50 + SEE 50 (Part A 70 + Part B 30)</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="paper-tab" role="tab">Question Paper Generator</button>
+        <button class="nav-tab" data-tab="quiz-tab" role="tab">Interactive Quiz</button>
+        <button class="nav-tab" data-tab="lab-tab" role="tab">Lab (1BCSL306) &amp; CCA Rubrics</button>
+        <button class="nav-tab" data-tab="updates-tab" role="tab">VTU Updates &amp; Syllabus</button>
+        <button class="nav-tab" data-tab="planner-tab" role="tab">CIE / SEE Calculator</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <!-- TAB 1: QUESTION PAPER GENERATOR -->
+    <section id="paper-tab" class="tab-panel active">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-title">Configure VTU Question Paper</div>
+            <div class="card-desc">Filter by module, difficulty (Simple / Medium / Hard), and target marks (4, 5, or 10 marks) with structured VTU answers.</div>
+
+            <div class="form-group">
+              <label class="field-label" for="paper-module">Select Module</label>
+              <select id="paper-module">
+                <option value="all">All Modules (1 to 5 — Full Syllabus)</option>
+                <option value="1">Module 1: Intro, Pointers, Arrays, Polynomials &amp; Sparse Matrix (8h)</option>
+                <option value="2">Module 2: Stacks, Polish Notation, Postfix &amp; Queues (8h)</option>
+                <option value="3">Module 3: Circular Queues, Linked Lists, Sparse &amp; DLL (9h)</option>
+                <option value="4">Module 4: Trees, Traversals, Threaded Trees &amp; BST (9h)</option>
+                <option value="5">Module 5: Graphs, Hashing &amp; Priority Queues / Leftist Trees (8h)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="paper-difficulty">Difficulty Level</label>
+              <select id="paper-difficulty">
+                <option value="all">All Levels (Simple + Medium + Hard)</option>
+                <option value="simple">Simple (Definitions, Concepts &amp; Basic Operations)</option>
+                <option value="medium">Medium (Comparisons, Representations &amp; Standard Traces)</option>
+                <option value="hard">Hard (Step-by-Step Traces, Algorithms &amp; Complex Structures)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="paper-marks">Mark Weightage Filter</label>
+              <select id="paper-marks">
+                <option value="all">Mixed (4, 5 &amp; 10 Marks)</option>
+                <option value="4">4 Marks Questions</option>
+                <option value="5">5 Marks Questions</option>
+                <option value="10">10 Marks Questions</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="paper-qcount">Number of Questions</label>
+              <select id="paper-qcount">
+                <option value="4">4 Questions</option>
+                <option value="6" selected>6 Questions</option>
+                <option value="8">8 Questions</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-row">
+                <input type="checkbox" id="show-all-answers" />
+                Reveal all VTU-structured model answers
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn" id="generate-paper-btn">Generate Paper</button>
+              <button class="btn btn-outline" id="toggle-answers-btn">Toggle All Answers</button>
+              <button class="btn btn-accent btn-sm" onclick="window.print()">Print / Save PDF</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">VTU Answer Depth Guide</div>
+            <ul style="padding-left: 18px; font-size: 0.85rem; color: var(--muted);">
+              <li style="margin-bottom: 6px;"><strong>4-Mark Answer:</strong> Concise definition/rule + 2–3 key points or a brief example/formula.</li>
+              <li style="margin-bottom: 6px;"><strong>5-Mark Answer:</strong> Clear definition, structured points/operations, and a concise example or complexity note.</li>
+              <li><strong>10-Mark Answer:</strong> Comprehensive breakdown covering definitions/properties, algorithm/logic or step-by-step trace, and time/space complexity &amp; edge cases.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="paper-sheet" id="generated-paper"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE QUIZ -->
+    <section id="quiz-tab" class="tab-panel">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-title">Quiz Setup</div>
+            <div class="card-desc">Practice MCQs across modules and difficulty levels (Simple, Medium, Hard).</div>
+
+            <div class="form-group">
+              <label class="field-label" for="quiz-module">Module Scope</label>
+              <select id="quiz-module">
+                <option value="all">All Modules (1 to 5)</option>
+                <option value="1">Module 1: Arrays, Pointers, Polynomials &amp; Sparse Matrix</option>
+                <option value="2">Module 2: Stacks, Infix/Postfix &amp; Queues</option>
+                <option value="3">Module 3: Circular Queues, Linked Lists &amp; DLL</option>
+                <option value="4">Module 4: Binary Trees, Traversals &amp; BST</option>
+                <option value="5">Module 5: Graphs, Hashing &amp; Priority Queues</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="quiz-difficulty">Difficulty Level</label>
+              <select id="quiz-difficulty">
+                <option value="all">All Levels</option>
+                <option value="simple">Simple</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="quiz-length">Number of Questions</label>
+              <select id="quiz-length">
+                <option value="5" selected>5 Questions</option>
+                <option value="8">8 Questions</option>
+                <option value="12">12 Questions</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-row">
+                <input type="checkbox" id="quiz-shuffle" checked />
+                Shuffle questions and options
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn" id="start-quiz-btn">Start / Restart Quiz</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">CO Mastery Tracker</div>
+            <div class="card-desc">Session accuracy by Course Outcome (CO1–CO5).</div>
+            <div id="co-tracker-list" style="font-size: 0.86rem;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="quiz-stats">
+              <div class="stat-box">
+                <div class="stat-val" id="q-progress-stat">0 / 0</div>
+                <div class="stat-lbl">Question</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="q-score-stat">0</div>
+                <div class="stat-lbl">Score</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="q-streak-stat">0</div>
+                <div class="stat-lbl">Streak</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="q-timer-stat">00:00</div>
+                <div class="stat-lbl">Elapsed</div>
+              </div>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill" id="q-progress-fill"></div>
+            </div>
+
+            <div id="quiz-stage"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LAB (1BCSL306) & CCA RUBRICS -->
+    <section id="lab-tab" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>1BCSL306 Data Structures Laboratory &amp; 1BCS305 CCA Rubrics</span>
+          <span class="marks-badge">2025 Scheme</span>
+        </div>
+        <div class="card-desc">
+          Browse Part A (6 fixed C experiments) and Part B (6 open-ended experiments) for <strong>1BCSL306</strong>, plus CCA activities, Term Work/Self-Learning hours, and evaluation rubrics.
+        </div>
+
+        <div class="subtab-pills" id="lab-subtabs">
+          <button class="chip active" data-labview="part-a">Lab Part A (6 Fixed)</button>
+          <button class="chip" data-labview="part-b">Lab Part B (6 Open-Ended)</button>
+          <button class="chip" data-labview="cca-rubrics">CCA &amp; TW/SL Activities</button>
+          <button class="chip" data-labview="lab-rubrics">Lab CIE &amp; SEE Rubrics</button>
+        </div>
+
+        <div id="lab-content"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VTU UPDATES & SYLLABUS -->
+    <section id="updates-tab" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>VTU Scheme Highlights, Rules &amp; E-Resources</span>
+          <span class="marks-badge">1BCS305 · 1BCSL306</span>
+        </div>
+        <div class="card-desc">Filter course rules, assessment policies, and official learning resources.</div>
+
+        <div class="filter-bar" id="update-filters">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="syllabus">Syllabus &amp; Hours</button>
+          <button class="chip" data-cat="exam">CIE / SEE &amp; Passing Rules</button>
+          <button class="chip" data-cat="lab">Pedagogy &amp; Open-Ended</button>
+          <button class="chip" data-cat="portal">Portals, MOOCs &amp; Textbooks</button>
+        </div>
+
+        <div id="updates-feed"></div>
+
+        <div class="card-title" style="margin-top: 18px;">Official Links &amp; Video Lectures</div>
+        <div class="resource-links">
+          <a class="res-link" href="https://vtu.ac.in/" target="_blank" rel="noopener noreferrer">VTU Official Website (vtu.ac.in) →</a>
+          <a class="res-link" href="https://infyspringboard.onwingspan.com/" target="_blank" rel="noopener noreferrer">Infosys Springboard: DSA (C++, C, Python) →</a>
+          <a class="res-link" href="https://ds1-iiith.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">Virtual Labs: Data Structures-1 (IIITH) →</a>
+          <a class="res-link" href="https://gcc.gnu.org/" target="_blank" rel="noopener noreferrer">GNU-GCC Documentation →</a>
+          <a class="res-link" href="https://nptel.ac.in/courses/106106130" target="_blank" rel="noopener noreferrer">NPTEL: Data Structures &amp; Algorithms →</a>
+          <a class="res-link" href="https://nptel.ac.in/courses/106104128" target="_blank" rel="noopener noreferrer">NPTEL: Introduction to C Programming →</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=zWg7U0OEAoE&list=PLBF3763AF2E1C572F&index=1" target="_blank" rel="noopener noreferrer">Lecture: Intro to Data Structures →</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=g1USSZVWDsY&list=PLBF3763AF2E1C572F&index=2" target="_blank" rel="noopener noreferrer">Lecture: Stacks →</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=PGWZUgzDMYI&list=PLBF3763AF2E1C572F&index=3" target="_blank" rel="noopener noreferrer">Lecture: Queues &amp; Linked Lists →</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=tORLeHHtazM&list=PLBF3763AF2E1C572F&index=6" target="_blank" rel="noopener noreferrer">Lecture: Trees →</a>
+          <a class="res-link" href="https://www.youtube.com/watch?v=KW0UvOW0XIo&list=PLBF3763AF2E1C572F&index=5" target="_blank" rel="noopener noreferrer">Lecture: Hashing →</a>
+        </div>
+
+        <div class="note-box">
+          <strong>Live Circular Note:</strong> Verify real-time VTU exam timetables, notifications, and result circulars directly on the official VTU portal.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1BCS305 Module-Wise Syllabus (42 Pedagogy Hours)</div>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Hours</th>
+                <th>Syllabus Topics</th>
+                <th>Text / Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Module 1</strong></td>
+                <td>08 hrs</td>
+                <td>Data Structures, Primitive &amp; Non-Primitive classification, Pointers &amp; Dynamic Memory Allocation, Arrays, Dynamically Allocated Arrays, Structures &amp; Unions, Polynomials, Sparse Matrix Representation &amp; Transpose.</td>
+                <td>Ch-1 (1.2), Ch-2 (2.1–2.4, 2.5.2, 2.5.3), Ref-1 (1.3)</td>
+              </tr>
+              <tr>
+                <td><strong>Module 2</strong></td>
+                <td>08 hrs</td>
+                <td>Stacks: Definition, Operations, Array &amp; Dynamic Array representation, Polish notation, Infix-to-Postfix conversion, Postfix evaluation. Queues: Definition, Array representation &amp; operations.</td>
+                <td>Ch-3 (3.1–3.3, 3.6)</td>
+              </tr>
+              <tr>
+                <td><strong>Module 3</strong></td>
+                <td>09 hrs</td>
+                <td>Circular Queues (static &amp; dynamic arrays), Multiple Stacks &amp; Queues. Linked Lists: Singly linked lists/chains in C, Linked stacks &amp; queues, Additional list operations, Sparse matrix representation, Doubly Linked List.</td>
+                <td>Ch-3 (3.4, 3.7), Ch-4 (4.1–4.3, 4.5, 4.7.1, 4.8)</td>
+              </tr>
+              <tr>
+                <td><strong>Module 4</strong></td>
+                <td>09 hrs</td>
+                <td>Trees: Terminology, Binary Trees &amp; properties, Array &amp; Linked representations, Preorder/Inorder/Postorder traversals, Threaded Binary Trees. BST: Definition, Search, Insert, Delete, Counting Binary Trees.</td>
+                <td>Ch-5 (5.1.1, 5.2, 5.3.1–5.3.3, 5.5, 5.7.1–5.7.4, 5.11.1)</td>
+              </tr>
+              <tr>
+                <td><strong>Module 5</strong></td>
+                <td>08 hrs</td>
+                <td>Graphs: Graph ADT &amp; elementary graph operations (BFS/DFS). Hashing: Introduction, Static Hashing, Dynamic Hashing. Priority Queues: Single &amp; Double-Ended Priority Queues, Leftist Trees.</td>
+                <td>Ch-6 (6.1, 6.2), Ch-8 (8.1–8.3), Ch-9 (9.1, 9.2)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CIE / SEE CALCULATOR -->
+    <section id="planner-tab" class="tab-panel">
+      <div class="card">
+        <div class="card-title">1BCS305 Theory CIE (IA 25 + CCA 25) &amp; SEE Standing Calculator</div>
+        <div class="card-desc">
+          CIE = IA (max 25) + CCA (Activity 1 scaled to 15 + Activity 2 scaled to 10 = max 25) = 50 marks. Minimum 40% of CIE (<strong>20/50</strong>) required for SEE eligibility; SEE min <strong>18/50</strong> (35%); combined total <strong>≥ 40/100</strong> required to pass (below 40 = Grade F).
+        </div>
+
+        <div class="calc-grid">
+          <div class="form-group">
+            <label class="field-label" for="ia-marks">Internal Assessment Tests (out of 25)</label>
+            <input type="number" id="ia-marks" min="0" max="25" value="20" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="cca1-raw">CCA Activity-1 Raw Score (out of 25 → /15)</label>
+            <input type="number" id="cca1-raw" min="0" max="25" value="20" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="cca2-raw">CCA Activity-2 Raw Score (out of 20 → /10)</label>
+            <input type="number" id="cca2-raw" min="0" max="20" value="16" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="see-marks">SEE Marks (out of 50)</label>
+            <input type="number" id="see-marks" min="0" max="50" value="30" />
+          </div>
+        </div>
+        <button class="btn btn-sm" id="calc-theory-btn">Calculate Theory Standing</button>
+        <div class="calc-result" id="theory-calc-output"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1BCSL306 Lab CIE (Report /30 + Lab Test /20) &amp; SEE (Part A 70 + Part B 30) Checker</div>
+        <div class="card-desc">
+          Lab CIE averages Report score (scaled to 30) and end-semester Lab Test (50 scaled to 20) out of 50; SEE evaluates Part A (70 marks) and Part B open-ended (30 marks) out of 100 (min 35/100 in SEE, min 20/50 in CIE, and combined ≥ 40/100).
+        </div>
+
+        <div class="calc-grid">
+          <div class="form-group">
+            <label class="field-label" for="lab-report-30">Lab Report Component (out of 30)</label>
+            <input type="number" id="lab-report-30" min="0" max="30" value="24" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="lab-test-50">Lab Test Raw Score (out of 50 → /20)</label>
+            <input type="number" id="lab-test-50" min="0" max="50" value="40" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="lab-see-100">Lab SEE Marks (out of 100: Part A 70 + Part B 30)</label>
+            <input type="number" id="lab-see-100" min="0" max="100" value="72" />
+          </div>
+        </div>
+        <button class="btn btn-sm" id="calc-lab-btn">Calculate Lab Standing</button>
+        <div class="calc-result" id="lab-calc-output"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTION_BANK = [
+      // 4-MARK QUESTIONS
+      {
+        id: "Q-4M-1", module: 1, co: "CO1", difficulty: "simple", marks: 4,
+        question: "Differentiate between primitive and non-primitive data structures with suitable examples.",
+        definition: "Primitive data structures are basic built-in types directly supported by hardware/compiler instructions, whereas non-primitive data structures are constructed from primitive types to organize groups of data.",
+        explanation: "• <strong>Primitive:</strong> int, char, float, double, pointer; fixed size and direct value manipulation.<br>• <strong>Non-Primitive:</strong> Linear (arrays, stacks, queues, linked lists) and non-linear (trees, graphs); support structured storage and traversal/search/insertion operations.",
+        complexity: "Direct memory access for primitives; structural overhead varies by non-primitive type."
+      },
+      {
+        id: "Q-4M-2", module: 2, co: "CO2", difficulty: "simple", marks: 4,
+        question: "State the stack overflow and underflow conditions in an array-based stack of size MAX.",
+        definition: "A stack is a Last-In, First-Out (LIFO) linear structure where push and pop occur at a single end called <code>top</code> (initialized to <code>-1</code>).",
+        explanation: "• <strong>Overflow:</strong> Occurs when attempting a <code>push</code> operation while <code>top == MAX - 1</code>.<br>• <strong>Underflow:</strong> Occurs when attempting a <code>pop</code> or <code>peek</code> operation while <code>top == -1</code>.",
+        complexity: "Push and pop run in O(1) time when capacity is not exceeded."
+      },
+      {
+        id: "Q-4M-3", module: 3, co: "CO2", difficulty: "simple", marks: 4,
+        question: "Why does a circular queue avoid the false-overflow problem of a simple linear array queue?",
+        definition: "A circular queue wraps indices around the end of the fixed array using modulo arithmetic so vacated front slots can be reused.",
+        explanation: "• In a linear queue, advancing <code>rear</code> to <code>MAX - 1</code> blocks new insertions even after front elements are dequeued.<br>• A circular queue updates pointers via <code>(index + 1) % MAX</code>, allowing full utilization of available slots.",
+        complexity: "Enqueue and dequeue execute in O(1) worst-case time."
+      },
+      {
+        id: "Q-4M-4", module: 4, co: "CO1", difficulty: "simple", marks: 4,
+        question: "Write the formula for the maximum number of nodes in a binary tree of height h and the Catalan formula for distinct binary trees of n nodes.",
+        definition: "A binary tree is a finite set of nodes that is either empty or consists of a root and two disjoint binary subtrees (left and right).",
+        explanation: "• Maximum nodes at height <i>h</i> (root at level 0) = <code>2^(h+1) - 1</code>.<br>• Number of distinct binary trees with <i>n</i> nodes = <code>C_n = (1 / (n + 1)) * (2n choose n)</code>.",
+        complexity: "Level <i>l</i> has at most 2^l nodes."
+      },
+      {
+        id: "Q-4M-5", module: 5, co: "CO5", difficulty: "simple", marks: 4,
+        question: "Distinguish between a Single-Ended Priority Queue and a Double-Ended Priority Queue (DEPQ).",
+        definition: "A priority queue orders elements by priority rather than arrival order alone.",
+        explanation: "• <strong>Single-Ended PQ:</strong> Supports insertion and deletion of only one extreme—either minimum (Min-PQ) or maximum (Max-PQ).<br>• <strong>DEPQ:</strong> Supports insertion plus deletion of both the minimum and maximum elements.",
+        complexity: "Heap/leftist operations typically achieve O(log n) for extreme removal."
+      },
+
+      // 5-MARK QUESTIONS
+      {
+        id: "Q-5M-1", module: 1, co: "CO3", difficulty: "medium", marks: 5,
+        question: "Explain dynamic memory allocation functions in C (malloc, calloc, realloc, free) and how they support dynamic arrays.",
+        definition: "Dynamic memory allocation requests heap memory at runtime via pointers rather than fixing array sizes at compile time.",
+        explanation: "• <code>malloc(size_bytes)</code>: Allocates uninitialized memory block and returns <code>void*</code> (or NULL on failure).<br>• <code>calloc(n, elem_size)</code>: Allocates contiguous memory for <i>n</i> elements and initializes all bits to zero.<br>• <code>realloc(ptr, new_size)</code>: Resizes an existing allocation (preserving data up to minimum of old/new size).<br>• <code>free(ptr)</code>: Releases heap memory back to the system to prevent leaks.",
+        complexity: "Allows runtime sizing and resizing; always check for NULL and avoid dangling pointers after free()."
+      },
+      {
+        id: "Q-5M-2", module: 3, co: "CO2", difficulty: "medium", marks: 5,
+        question: "Compare Singly Linked Lists and Doubly Linked Lists in terms of node structure, traversal, and deletion.",
+        definition: "Both are dynamic linear data structures composed of nodes linked via pointers, differing in whether each node links in one or both directions.",
+        explanation: "• <strong>Node Structure:</strong> Singly linked list (SLL) nodes store <code>(data, next)</code>; doubly linked list (DLL) nodes store <code>(prev, data, next)</code>.<br>• <strong>Traversal:</strong> SLL traverses forward only; DLL traverses both forward and backward.<br>• <strong>Deletion:</strong> Deleting a given node in SLL often requires finding its predecessor first (O(n) from head), whereas DLL can unlink a known node directly using <code>node->prev</code> and <code>node->next</code>.",
+        complexity: "DLL uses one extra pointer per node but simplifies backward movement and local unlinking."
+      },
+      {
+        id: "Q-5M-3", module: 4, co: "CO2", difficulty: "medium", marks: 5,
+        question: "Explain Threaded Binary Trees and how they eliminate stack/recursion overhead during inorder traversal.",
+        definition: "In a standard linked binary tree of <i>n</i> nodes, many child pointers are NULL; a threaded binary tree reuses NULL links as threads to inorder predecessors or successors.",
+        explanation: "• Left NULL link can point to the <strong>inorder predecessor</strong> (left thread); right NULL link can point to the <strong>inorder successor</strong> (right thread).<br>• Boolean/tag flags distinguish real child pointers from threads so traversal does not confuse them.",
+        complexity: "Enables inorder traversal in O(1) auxiliary space instead of O(h) recursion/stack space."
+      },
+      {
+        id: "Q-5M-4", module: 5, co: "CO5", difficulty: "medium", marks: 5,
+        question: "Differentiate between Static Hashing and Dynamic Hashing and explain primary clustering in linear probing.",
+        definition: "Hashing maps keys to bucket addresses using a hash function for fast average-case lookup, insertion, and deletion.",
+        explanation: "• <strong>Static Hashing:</strong> Uses a fixed number of buckets; growing beyond capacity requires full-table reallocation and rehashing.<br>• <strong>Dynamic Hashing:</strong> Adjusts address space/buckets incrementally as records grow or shrink without full-table rebuilds.<br>• <strong>Primary Clustering:</strong> In linear probing <code>(h(k) + i) % m</code>, colliding keys fill consecutive slots and merge into long clusters, lengthening subsequent searches.",
+        complexity: "Average search/insert is O(1) under low load factor, degrading as clusters form."
+      },
+
+      // 10-MARK QUESTIONS
+      {
+        id: "Q-10M-1", module: 1, co: "CO3", difficulty: "hard", marks: 10,
+        question: "Explain sparse matrix representation using 3-tuple arrays and outline both simple transpose and fast transpose with time complexity.",
+        definition: "A sparse matrix is a two-dimensional matrix in which a large proportion of entries are zero; storing all <i>m × n</i> elements wastes memory and computation.",
+        explanation: "• <strong>3-Tuple Representation:</strong> Row 0 records <code>(num_rows, num_cols, num_nonzero)</code>; each subsequent row records <code>(row, col, value)</code> for one non-zero entry.<br>• <strong>Simple Transpose:</strong> For each column index <code>c</code> from <code>0</code> to <code>num_cols - 1</code>, scan all non-zero entries and copy those with <code>col == c</code> into the transposed table with <code>(new_row = c, new_col = r, val)</code>.<br>• <strong>Fast Transpose:</strong> Compute <code>row_terms[col]</code> (count of elements in each original column) and <code>starting_pos[col]</code> (starting index in transposed array), then place each element directly in a single pass over non-zero terms.",
+        complexity: "Simple transpose takes O(cols · terms) time; fast transpose takes O(cols + terms) time and O(cols) auxiliary array space."
+      },
+      {
+        id: "Q-10M-2", module: 2, co: "CO3", difficulty: "hard", marks: 10,
+        question: "Convert infix expression (A + B) * C - (D - E) ^ F to postfix using a stack, and evaluate postfix 6 2 3 + - 3 8 2 / + * 2 ^ 3 + step by step.",
+        definition: "Postfix (Reverse Polish Notation) places operators after their operands, removing ambiguity from operator precedence and parentheses during evaluation.",
+        explanation: "• <strong>Infix-to-Postfix Trace on <code>(A + B) * C - (D - E) ^ F</code>:</strong><br>  - <code>(A + B)</code> → <code>AB+</code><br>  - <code>* C</code> → <code>AB+C*</code><br>  - <code>- (D - E)</code> → <code>AB+C*DE--</code> (or <code>AB+C*DE- -</code>)<br>  - <code>^ F</code> → <code>AB+C*DE-F^-</code> (precedence: <code>^</code> highest, then <code>*</code>, then <code>+,-</code>).<br>• <strong>Postfix Evaluation Trace on <code>6 2 3 + - 3 8 2 / + * 2 ^ 3 +</code>:</strong><br>  - Push 6, 2, 3 → '+' pops 3, 2, pushes 5 → '-' pops 5, 6, pushes 1.<br>  - Push 3, 8, 2 → '/' pops 2, 8, pushes 4 → '+' pops 4, 3, pushes 7 → '*' pops 7, 1, pushes 7.<br>  - Push 2 → '^' pops 2, 7, pushes 49 → push 3 → '+' pops 3, 49, pushes <strong>52</strong>.",
+        complexity: "Each token is pushed and popped at most once, giving O(n) time and O(n) stack space."
+      },
+      {
+        id: "Q-10M-3", module: 4, co: "CO2", difficulty: "hard", marks: 10,
+        question: "Explain binary tree traversals (preorder, inorder, postorder), construct the tree for Inorder: D B E A F C and Preorder: A B D E C F, and explain BST deletion cases.",
+        definition: "Tree traversal systematically visits every node in a binary tree; a Binary Search Tree (BST) orders keys so left-subtree keys < node key < right-subtree keys.",
+        explanation: "• <strong>Traversals:</strong> Preorder (Root, Left, Right), Inorder (Left, Root, Right — sorted sequence in BST), Postorder (Left, Right, Root).<br>• <strong>Reconstruction:</strong> Preorder starts with root <code>A</code>. Inorder splits into left <code>D B E</code> and right <code>F C</code>. Left subtree has root <code>B</code> (left <code>D</code>, right <code>E</code>); right subtree has root <code>C</code> (left <code>F</code>). Postorder is <code>D E B F C A</code>.<br>• <strong>BST Deletion:</strong> (1) Leaf node: remove directly; (2) One child: connect parent directly to that child; (3) Two children: replace node's key with its inorder successor (minimum in right subtree) or inorder predecessor and delete that successor/predecessor node.",
+        complexity: "Traversal is O(n) time; BST search/insert/delete take O(h) time (O(log n) balanced, O(n) skewed)."
+      },
+      {
+        id: "Q-10M-4", module: 5, co: "CO4", difficulty: "hard", marks: 10,
+        question: "Compare Adjacency Matrix and Adjacency List graph representations and trace BFS and DFS on an undirected graph with vertices {0,1,2,3,4} and edges (0,1),(0,2),(1,3),(1,4),(2,4) starting from 0.",
+        definition: "A graph G = (V, E) consists of a vertex set V and edge set E; representations balance memory usage against edge-lookup and neighbor-iteration speed.",
+        explanation: "• <strong>Matrix vs. List:</strong> Adjacency matrix uses a V × V table (O(V²) space, O(1) edge existence check); adjacency list stores neighbor lists per vertex (O(V + E) space, fast iteration over incident edges).<br>• <strong>BFS Trace from 0 (Queue, ascending neighbors):</strong> Visit 0 (enqueue 1,2) → pop 1 (enqueue 3,4) → pop 2 (4 already queued) → pop 3 → pop 4. Order: <code>0, 1, 2, 3, 4</code>.<br>• <strong>DFS Trace from 0 (Stack/Recursion, ascending neighbors):</strong> 0 → 1 → 3 → backtrack to 1 → 4 → backtrack to 1 → backtrack to 0 → 2 (4 already visited). Order: <code>0, 1, 3, 4, 2</code>.",
+        complexity: "Both BFS and DFS visit each reachable vertex and edge once: O(V + E) with adjacency lists or O(V²) with an adjacency matrix."
+      },
+      {
+        id: "Q-10M-5", module: 5, co: "CO5", difficulty: "hard", marks: 10,
+        question: "Explain collision resolution techniques in hashing (chaining, linear probing, quadratic probing) and explain Leftist Trees and melding of two leftist trees.",
+        definition: "Collisions occur when two distinct keys hash to the same bucket; leftist trees are heap-ordered binary trees biased toward the left to support efficient melding.",
+        explanation: "• <strong>Collision Resolution:</strong> Chaining links colliding entries in lists per bucket; linear probing tests <code>(h(k) + i) % m</code>; quadratic probing tests <code>(h(k) + c1*i + c2*i^2) % m</code> to reduce primary clustering.<br>• <strong>Leftist Tree &amp; Melding:</strong> For every node, <code>shortest(left) ≥ shortest(right)</code> (where shortest path is distance to a null right child). To meld two min-leftist trees, meld the larger-root tree into the right subtree of the smaller-root tree recursively, swap left/right children if right child's shortest path exceeds left child's, and update shortest path.",
+        complexity: "Leftist tree meld/insert/delete-min runs in O(log n) time because the right spine length is at most floor(log2(n + 1))."
+      }
+    ];
+
+    const QUIZ_BANK = [
+      { module: 1, co: "CO1", difficulty: "simple", q: "Which of the following is a non-linear data structure?", options: ["Stack", "Queue", "Binary Tree", "Singly Linked List"], ans: 2, exp: "Trees and graphs represent hierarchical or network relationships rather than a single linear sequence." },
+      { module: 1, co: "CO3", difficulty: "medium", q: "Which C function allocates memory for an array of elements and initializes all bytes to zero?", options: ["malloc()", "calloc()", "realloc()", "free()"], ans: 1, exp: "calloc(count, size) allocates memory and zero-initializes all allocated bits." },
+      { module: 1, co: "CO3", difficulty: "hard", q: "What is the time complexity of the fast transpose algorithm for a sparse matrix with r rows, c columns, and t non-zero terms?", options: ["O(r * c * t)", "O(c + t)", "O(t^2)", "O(r + c + t^2)"], ans: 1, exp: "Fast transpose counts column frequencies and starting positions in O(c + t) time." },
+      { module: 2, co: "CO2", difficulty: "simple", q: "Which principle governs stack operations?", options: ["FIFO", "LIFO", "Round-Robin", "Priority"], ans: 1, exp: "A stack is Last-In, First-Out (LIFO)." },
+      { module: 2, co: "CO3", difficulty: "medium", q: "What is the postfix form of infix expression (A + B) * C?", options: ["AB+C*", "ABC+* ", "*+ABC", "AB*C+"], ans: 0, exp: "A + B becomes AB+, then multiplying by C yields AB+C*." },
+      { module: 2, co: "CO3", difficulty: "hard", q: "What is the result of evaluating postfix expression '6 2 3 + - 3 8 2 / + * 2 ^ 3 +'?", options: ["49", "52", "55", "46"], ans: 1, exp: "((6 - 5) * (3 + 4))^2 + 3 = (1 * 7)^2 + 3 = 49 + 3 = 52." },
+      { module: 3, co: "CO2", difficulty: "simple", q: "In a circular queue of capacity C, which index formula wraps around rear?", options: ["(rear + 1) % C", "(rear - 1) % C", "rear + C", "C % rear"], ans: 0, exp: "(rear + 1) % C wraps from index C - 1 back to 0." },
+      { module: 3, co: "CO2", difficulty: "medium", q: "What is stored in each node of a doubly linked list?", options: ["Data and next pointer only", "Prev pointer, data, and next pointer", "Data and two child pointers", "Index and value only"], ans: 1, exp: "Each DLL node maintains pointers to both previous and next nodes." },
+      { module: 4, co: "CO2", difficulty: "simple", q: "Which traversal of a Binary Search Tree produces keys in sorted ascending order?", options: ["Preorder", "Inorder", "Postorder", "Level-order"], ans: 1, exp: "Inorder visits Left subtree, Root, then Right subtree, giving sorted keys in a BST." },
+      { module: 4, co: "CO2", difficulty: "hard", q: "When deleting a BST node that has two children, with which node is its value commonly replaced?", options: ["Root node", "Inorder successor or inorder predecessor", "Any leaf node", "Parent node"], ans: 1, exp: "Replacing with the inorder successor (or predecessor) preserves the BST ordering property." },
+      { module: 5, co: "CO4", difficulty: "medium", q: "What is the time complexity of BFS on a graph with V vertices and E edges using an adjacency list?", options: ["O(V^2)", "O(V + E)", "O(E log V)", "O(V^3)"], ans: 1, exp: "BFS visits each reachable vertex and examines its adjacency list in O(V + E) time." },
+      { module: 5, co: "CO5", difficulty: "hard", q: "Which invariant defines a leftist tree?", options: ["Balanced height within 1", "shortest_path(left) >= shortest_path(right)", "Complete binary tree shape", "All leaves at same depth"], ans: 1, exp: "Leftist trees require shortest path to a null right child from left child >= from right child." }
+    ];
+
+    const LAB_PART_A = [
+      { no: 1, title: "Book Inventory using Structure & Dynamic Memory", desc: "Define struct Book (Book_ID, Title, Author, Price, Availability Status), dynamically allocate N books, and implement create(), display(), search(), issueBook(), and returnBook() in a menu-driven C program." },
+      { no: 2, title: "Sparse Matrix Processing", desc: "Accept sparse matrix data, store using an appropriate representation, perform addition and transpose operations, and validate using suitable test cases." },
+      { no: 3, title: "Integer Stack using Array (MAX > 15)", desc: "Menu-driven C program implementing push, pop, overflow/underflow demonstration, display stack status, and exit with structured functions." },
+      { no: 4, title: "Printer Queue Simulation", desc: "Simulate a printer queue with add print job, process/delete job, display waiting job count, overflow/underflow demonstration, and exit." },
+      { no: 5, title: "Polynomials via Singly Circular Linked List (SCLL) with Header", desc: "Read polynomial degree and terms (coeff, power), represent in one variable using SCLL with header nodes, compute POLYSUM = POLY1 + POLY2, and display." },
+      { no: 6, title: "Binary Tree Level-Order Creation & Traversals", desc: "Create a binary tree by inserting integer keys in level order and implement preorder(), inorder(), and postorder() traversals in a menu-driven program." }
+    ];
+
+    const LAB_PART_B = [
+      { no: 1, title: "Compiler Infix-to-Postfix Converter with Bracket & Syntax Validation", desc: "Read infix expression with alphanumeric operands, operators (+,-,*,/,%,^), and brackets (,),{,},[,]; validate bracket nesting/order and operand placement before converting to postfix." },
+      { no: 2, title: "University Student Record Manager", desc: "Manage student records (USN, Name, Semester 1–8, Department) using a suitable linked list; support create, view all, filter by semester, insert after a given student's name, and delete by USN or Name." },
+      { no: 3, title: "Manufacturing Machine Parts Repository", desc: "Manage parts (Part Number, Part Name, Model Number, Description) supporting frequent unordered add, remove by part/model number, and search/display using a high-performance data structure." },
+      { no: 4, title: "Hierarchical Numeric Key Information Manager", desc: "Select an appropriate data structure for hierarchical numeric-key data supporting insertion, traversal/display, and fast key search with test cases." },
+      { no: 5, title: "Employee Record System with Indexing", desc: "Store employee records (emp-no, name, designation, department) using an indexing mechanism supporting add, search by emp-no, delete by emp-no, and display by department." },
+      { no: 6, title: "City Road Connectivity Analyzer", desc: "Menu-driven graph program for N cities and interconnecting roads: create graph, display representation, list cities reachable from a given city, and check road connectivity between two cities." }
+    ];
+
+    const VTU_UPDATES = [
+      { cat: "syllabus", badge: "1BCS305 · 2025 Scheme", date: "Theory Course", title: "Data Structures and Applications — 3rd Sem PCC", body: "L:T:P = 3:0:0, 3 credits, 42 total pedagogy hours (Module 1: 8h, Module 2: 8h, Module 3: 9h, Module 4: 9h, Module 5: 8h), SEE duration 3 hours." },
+      { cat: "lab", badge: "1BCSL306 · 2025 Scheme", date: "Lab Course", title: "Data Structures Laboratory — 1 Credit PCCL", body: "L:T:P = 0:0:2, total hours L:T:P:SL:TW = 0:0:28:2:30, CIE 50 + SEE 50 = 100 marks, SEE duration 3 hours (Part A: 70 marks, Part B open-ended: 30 marks)." },
+      { cat: "exam", badge: "Assessment & Passing", date: "CIE + SEE Rules", title: "Eligibility & Pass Thresholds", body: "CIE is 50 marks (minimum 40% = 20 marks required to be eligible for SEE). SEE is 50 marks theory (min 35% = 18 marks) or 100 marks lab (min 35 marks). Combined CIE + SEE ≥ 40/100 is required to pass; below 40 awards Grade 'F'." },
+      { cat: "lab", badge: "CCA Structure", date: "25 Marks CCA", title: "Continuous Comprehensive Assessment in 1BCS305", body: "Theory CIE = IA (25 marks across at least 2 tests: after 2 modules and after remaining 3 modules) + CCA (25 marks: Activity-1 scaled to 15 from 25 + Activity-2 scaled to 10 from 20)." },
+      { cat: "portal", badge: "Textbooks & MOOCs", date: "Reference List", title: "Prescribed Textbooks, Reference Books & Portals", body: "Textbooks: Horowitz, Sahni & Anderson-Freed (2nd Ed., 2023); Reema Thareja (3rd Ed., 2023 for lab). References: Seymour Lipschutz (Schaum's Outlines, 2014), A. M. Tenenbaum. Portals: VTU, Infosys Springboard, Virtual Labs (IIITH), NPTEL." }
+    ];
+
+    // Tabs
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Paper Generator
+    function formatStructuredAnswer(q) {
+      return `
+        <div class="sol-section"><span class="sol-label">Concept / Definition</span>${q.definition}</div>
+        <div class="sol-section"><span class="sol-label">VTU Solution (${q.marks} Marks)</span><br/>${q.explanation}</div>
+        <div class="sol-section"><span class="sol-label">Complexity &amp; Key Note</span>${q.complexity}</div>
+      `;
+    }
+
+    function generatePaper() {
+      const modVal = document.getElementById("paper-module").value;
+      const diffVal = document.getElementById("paper-difficulty").value;
+      const marksVal = document.getElementById("paper-marks").value;
+      const count = parseInt(document.getElementById("paper-qcount").value, 10);
+      const revealAll = document.getElementById("show-all-answers").checked;
+
+      let pool = QUESTION_BANK.filter((q) => {
+        const mOk = modVal === "all" || q.module === parseInt(modVal, 10);
+        const dOk = diffVal === "all" || q.difficulty === diffVal;
+        const mkOk = marksVal === "all" || q.marks === parseInt(marksVal, 10);
+        return mOk && dOk && mkOk;
+      });
+
+      if (!pool.length) {
+        pool = QUESTION_BANK.filter((q) => modVal === "all" || q.module === parseInt(modVal, 10));
+      }
+      if (!pool.length) pool = [...QUESTION_BANK];
+
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const selected = [];
+      for (let i = 0; i < count; i++) {
+        selected.push(shuffled[i % shuffled.length]);
+      }
+
+      const totalMarks = selected.reduce((s, item) => s + item.marks, 0);
+      const scopeLabel = modVal === "all" ? "All Modules (1–5)" : `Module ${modVal}`;
+      const diffLabel = diffVal === "all" ? "Simple / Medium / Hard" : diffVal.toUpperCase();
+
+      let html = `
+        <div class="paper-header">
+          <h2>VTU (2025 Scheme) · 1BCS305 Question Paper</h2>
+          <div style="font-weight:700;margin-top:4px;">Data Structures and Applications — Structured Exam &amp; Practice Set</div>
+        </div>
+        <div class="paper-meta">
+          <span><strong>Scope:</strong> ${scopeLabel}</span>
+          <span><strong>Difficulty:</strong> ${diffLabel}</span>
+          <span><strong>Total Marks:</strong> ${totalMarks}</span>
+        </div>
+        <div class="section-heading">
+          <span>Questions &amp; VTU Marking Solutions</span>
+          <span style="font-size:0.78rem;">Toggle individual or all solutions</span>
+        </div>
+      `;
+
+      selected.forEach((q, idx) => {
+        html += `
+          <div class="q-block">
+            <div class="q-top">
+              <span>Q${idx + 1}. ${q.question}</span>
+              <span class="marks-badge">${q.marks} Marks</span>
+            </div>
+            <div class="q-meta-tags">
+              <span class="mini-tag">Module ${q.module}</span>
+              <span class="mini-tag">${q.co}</span>
+              <span class="mini-tag" style="text-transform:capitalize;">${q.difficulty}</span>
+            </div>
+            <button class="btn btn-outline btn-sm no-print" onclick="toggleSingleAns('qans-${idx}')">
+              ${revealAll ? "Hide Answer" : "Show Answer"}
+            </button>
+            <div class="answer-box ${revealAll ? "show" : ""}" id="qans-${idx}">
+              ${formatStructuredAnswer(q)}
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("generated-paper").innerHTML = html;
+    }
+
+    window.toggleSingleAns = function (id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle("show");
+    };
+
+    document.getElementById("generate-paper-btn").addEventListener("click", generatePaper);
+    document.getElementById("toggle-answers-btn").addEventListener("click", () => {
+      const cb = document.getElementById("show-all-answers");
+      cb.checked = !cb.checked;
+      document.querySelectorAll("#generated-paper .answer-box").forEach((b) => {
+        b.classList.toggle("show", cb.checked);
+      });
+    });
+
+    // Quiz
+    let quizItems = [];
+    let qPos = 0;
+    let qScore = 0;
+    let qStreak = 0;
+    let qSec = 0;
+    let qTimer = null;
+    const coTracker = { CO1: { ok: 0, tot: 0 }, CO2: { ok: 0, tot: 0 }, CO3: { ok: 0, tot: 0 }, CO4: { ok: 0, tot: 0 }, CO5: { ok: 0, tot: 0 } };
+
+    function fmtSec(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function drawCoTracker() {
+      document.getElementById("co-tracker-list").innerHTML = Object.entries(coTracker).map(([k, v]) => {
+        const pct = v.tot ? Math.round((v.ok / v.tot) * 100) : 0;
+        return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eef2f7;">
+          <strong>${k}</strong><span>${v.ok}/${v.tot} (${pct}%)</span>
+        </div>`;
+      }).join("");
+    }
+
+    function initQuiz() {
+      const modVal = document.getElementById("quiz-module").value;
+      const diffVal = document.getElementById("quiz-difficulty").value;
+      const len = parseInt(document.getElementById("quiz-length").value, 10);
+      const shuf = document.getElementById("quiz-shuffle").checked;
+
+      let pool = QUIZ_BANK.filter((item) => {
+        const mOk = modVal === "all" || item.module === parseInt(modVal, 10);
+        const dOk = diffVal === "all" || item.difficulty === diffVal;
+        return mOk && dOk;
+      });
+      if (!pool.length) pool = [...QUIZ_BANK];
+
+      const ordered = shuf ? [...pool].sort(() => Math.random() - 0.5) : [...pool];
+      quizItems = [];
+      for (let i = 0; i < len; i++) {
+        const base = ordered[i % ordered.length];
+        const opts = base.options.map((t, idx) => ({ t, ok: idx === base.ans }));
+        quizItems.push({
+          module: base.module,
+          co: base.co,
+          difficulty: base.difficulty,
+          q: base.q,
+          options: shuf ? opts.sort(() => Math.random() - 0.5) : opts,
+          exp: base.exp
+        });
+      }
+
+      qPos = 0;
+      qScore = 0;
+      qStreak = 0;
+      qSec = 0;
+      clearInterval(qTimer);
+      qTimer = setInterval(() => {
+        qSec += 1;
+        document.getElementById("q-timer-stat").textContent = fmtSec(qSec);
+      }, 1000);
+
+      syncQuizHud();
+      renderQuizStep();
+    }
+
+    function syncQuizHud() {
+      const tot = quizItems.length;
+      document.getElementById("q-progress-stat").textContent = `${Math.min(qPos + 1, tot)} / ${tot}`;
+      document.getElementById("q-score-stat").textContent = `${qScore}`;
+      document.getElementById("q-streak-stat").textContent = `${qStreak}`;
+      document.getElementById("q-timer-stat").textContent = fmtSec(qSec);
+      document.getElementById("q-progress-fill").style.width = tot ? `${(qPos / tot) * 100}%` : "0%";
+    }
+
+    function renderQuizStep() {
+      const stage = document.getElementById("quiz-stage");
+      if (qPos >= quizItems.length) {
+        clearInterval(qTimer);
+        document.getElementById("q-progress-fill").style.width = "100%";
+        const pct = Math.round((qScore / quizItems.length) * 100);
+        stage.innerHTML = `
+          <div style="text-align:center;padding:14px;">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:6px;">
+              Session Complete: ${qScore} / ${quizItems.length} (${pct}%)
+            </div>
+            <p style="color:var(--muted);margin-bottom:14px;">Elapsed: ${fmtSec(qSec)}</p>
+            <button class="btn" onclick="initQuiz()">Start Another Quiz</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizItems[qPos];
+      const letters = ["A", "B", "C", "D"];
+      stage.innerHTML = `
+        <div class="q-meta-tags">
+          <span class="mini-tag">Module ${item.module}</span>
+          <span class="mini-tag">${item.co}</span>
+          <span class="mini-tag" style="text-transform:capitalize;">${item.difficulty}</span>
+        </div>
+        <div class="q-top"><span>${qPos + 1}. ${item.q}</span></div>
+        <div id="quiz-opt-wrap">
+          ${item.options.map((o, i) => `
+            <button class="option-btn" data-ok="${o.ok}" onclick="pickQuizOpt(this)">
+              <strong>${letters[i]}.</strong> <span>${o.t}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback-panel" id="quiz-fb"></div>
+        <div class="btn-row">
+          <button class="btn" id="quiz-next" disabled onclick="advanceQuiz()">
+            ${qPos === quizItems.length - 1 ? "View Summary" : "Next Question"}
+          </button>
+        </div>
+      `;
+    }
+
+    window.pickQuizOpt = function (btn) {
+      const btns = document.querySelectorAll("#quiz-opt-wrap .option-btn");
+      btns.forEach((b) => (b.disabled = true));
+      const cur = quizItems[qPos];
+      const ok = btn.dataset.ok === "true";
+      coTracker[cur.co].tot += 1;
+
+      if (ok) {
+        btn.classList.add("correct");
+        qScore += 1;
+        qStreak += 1;
+        coTracker[cur.co].ok += 1;
+      } else {
+        btn.classList.add("wrong");
+        qStreak = 0;
+        btns.forEach((b) => {
+          if (b.dataset.ok === "true") b.classList.add("correct");
+        });
+      }
+
+      const fb = document.getElementById("quiz-fb");
+      fb.className = `feedback-panel show ${ok ? "ok" : "bad"}`;
+      fb.innerHTML = `<strong>${ok ? "Correct!" : "Incorrect."}</strong> ${cur.exp}`;
+      document.getElementById("q-score-stat").textContent = `${qScore}`;
+      document.getElementById("q-streak-stat").textContent = `${qStreak}`;
+      document.getElementById("quiz-next").disabled = false;
+      drawCoTracker();
+    };
+
+    window.advanceQuiz = function () {
+      qPos += 1;
+      syncQuizHud();
+      renderQuizStep();
+    };
+
+    document.getElementById("start-quiz-btn").addEventListener("click", initQuiz);
+
+    // Lab & Rubrics
+    function renderLabView(view) {
+      const container = document.getElementById("lab-content");
+      if (view === "part-a") {
+        container.innerHTML = `<div class="section-heading"><span>1BCSL306 Part A — Fixed Set of Experiments (6 Programs · SEE Weightage 70/100)</span></div>` +
+          LAB_PART_A.map((e) => `<div class="exp-item"><div class="q-top"><span>Experiment ${e.no}: ${e.title}</span><span class="marks-badge">Part A</span></div><p style="font-size:0.88rem;color:var(--muted);">${e.desc}</p></div>`).join("");
+      } else if (view === "part-b") {
+        container.innerHTML = `<div class="section-heading"><span>1BCSL306 Part B — Open-Ended Experiments (6 Problem Statements · SEE Weightage 30/100)</span></div>` +
+          LAB_PART_B.map((e) => `<div class="exp-item"><div class="q-top"><span>Open-Ended ${e.no}: ${e.title}</span><span class="marks-badge">Part B</span></div><p style="font-size:0.88rem;color:var(--muted);">${e.desc}</p></div>`).join("");
+      } else if (view === "cca-rubrics") {
+        container.innerHTML = `
+          <div class="section-heading"><span>1BCS305 CCA Activities &amp; Term Work / Self-Learning Hours</span></div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Activity</th><th>Max Marks &amp; Scaling</th><th>Hours / Sem</th><th>Rubric Criteria (1–5 Scale)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>CCA Activity-1:</strong> Competitive Programming (HackerRank / HackerEarth / LeetCode)</td>
+                <td>Evaluated out of 25, scaled to <strong>15 marks</strong></td>
+                <td>TW: <strong>20 hrs</strong></td>
+                <td>Problem understanding &amp; analysis; DS selection; algorithm &amp; problem solving; coding skills; testing &amp; optimization.</td>
+              </tr>
+              <tr>
+                <td><strong>CCA Activity-2:</strong> Stack applications, Trees, Traversals, Threaded BT, BST, Graphs &amp; Traversals, Hashing &amp; Leftist Trees</td>
+                <td>Evaluated out of 20, scaled to <strong>10 marks</strong></td>
+                <td>TW: <strong>10 hrs</strong></td>
+                <td>Understanding of DS concepts; application of DS &amp; algorithms; problem solving &amp; practical application; self-learning &amp; continuous improvement.</td>
+              </tr>
+              <tr>
+                <td><strong>Self-Learning (SL):</strong> Infosys Springboard Certification on Data Structures and Algorithms</td>
+                <td>Part of SL / CIE alignment</td>
+                <td>SL: <strong>18 hrs</strong></td>
+                <td>Certification &amp; self-paced mastery across data structures and algorithms.</td>
+              </tr>
+            </tbody>
+          </table>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="section-heading"><span>1BCSL306 Lab Assessment &amp; Rubrics</span></div>
+          <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">
+            <strong>CIE (50 Marks):</strong> Continuous report assessment (30 marks) + 3-hour Lab Test (50 scaled to 20 marks), conducting one experiment each from Part A and Part B.<br/>
+            <strong>SEE (100 Marks, 3 Hours):</strong> One question from Part A (70 marks) + one open-ended question not selected from Part A (30 marks).
+          </p>
+          <table class="data-table">
+            <thead>
+              <tr><th>CIE Continuous Assessment Criteria (1–5)</th><th>SEE / CIE Lab Test Rubric (10 Marks Total)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  • Fundamental Knowledge: Problem understanding &amp; DS selection [CO1–CO3]<br/>
+                  • Design of Algorithm &amp; Data Structure [CO1–CO3]<br/>
+                  • Implementation (Program Coding) [CO1–CO3]<br/>
+                  • Program Debugging and Testing [CO1–CO3]<br/>
+                  • Results and Analysis [CO1–CO3]<br/>
+                  • Demonstration and Documentation [CO4]
+                </td>
+                <td>
+                  • Fundamental Knowledge (2) [CO1, CO2]<br/>
+                  • Understanding of Problem Definition (1) [CO1–CO3]<br/>
+                  • Design and Implementation (3) [CO1–CO3]<br/>
+                  • Results and Analysis (2) [CO1–CO3]<br/>
+                  • Communication / Viva Voce (2) [CO1–CO4]
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    document.querySelectorAll("#lab-subtabs .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#lab-subtabs .chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderLabView(btn.dataset.labview);
+      });
+    });
+
+    // Updates
+    function renderUpdates(cat) {
+      const list = cat === "all" ? VTU_UPDATES : VTU_UPDATES.filter((u) => u.cat === cat);
+      document.getElementById("updates-feed").innerHTML = list.map((u) => `
+        <div class="update-card">
+          <div class="update-top">
+            <span class="cat-pill cat-${u.cat}">${u.badge}</span>
+            <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">${u.date}</span>
+          </div>
+          <div style="font-weight:750;font-size:0.98rem;margin-bottom:4px;">${u.title}</div>
+          <div style="font-size:0.88rem;color:var(--muted);">${u.body}</div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("#update-filters .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#update-filters .chip").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        renderUpdates(c.dataset.cat);
+      });
+    });
+
+    // Calculators
+    function calcTheory() {
+      const ia = Math.max(0, Math.min(25, Number(document.getElementById("ia-marks").value) || 0));
+      const c1Raw = Math.max(0, Math.min(25, Number(document.getElementById("cca1-raw").value) || 0));
+      const c2Raw = Math.max(0, Math.min(20, Number(document.getElementById("cca2-raw").value) || 0));
+      const see = Math.max(0, Math.min(50, Number(document.getElementById("see-marks").value) || 0));
+
+      const c1Scaled = (c1Raw / 25) * 15;
+      const c2Scaled = (c2Raw / 20) * 10;
+      const ccaTotal = c1Scaled + c2Scaled;
+      const cieTotal = ia + ccaTotal;
+      const total = cieTotal + see;
+
+      const eligible = cieTotal >= 20;
+      const seePass = see >= 18;
+      const coursePass = eligible && seePass && total >= 40;
+
+      document.getElementById("theory-calc-output").innerHTML = `
+        <div><strong>CCA Scaled:</strong> Activity-1 = ${c1Scaled.toFixed(1)}/15 + Activity-2 = ${c2Scaled.toFixed(1)}/10 → <strong>CCA = ${ccaTotal.toFixed(1)}/25</strong></div>
+        <div style="margin-top:4px;"><strong>CIE Total:</strong> IA (${ia.toFixed(1)}/25) + CCA (${ccaTotal.toFixed(1)}/25) = <strong>${cieTotal.toFixed(1)}/50</strong> · <strong>Combined (CIE + SEE):</strong> <strong>${total.toFixed(1)}/100</strong></div>
+        <div style="margin-top:6px;">
+          Eligibility (CIE ≥ 20): <strong>${eligible ? "Yes" : "No"}</strong> ·
+          SEE ≥ 18: <strong>${seePass ? "Yes" : "No"}</strong> ·
+          Grade Status: <strong>${coursePass ? "PASS" : "FAIL / Grade F"}</strong>
+        </div>
+      `;
+    }
+
+    function calcLab() {
+      const rep = Math.max(0, Math.min(30, Number(document.getElementById("lab-report-30").value) || 0));
+      const test50 = Math.max(0, Math.min(50, Number(document.getElementById("lab-test-50").value) || 0));
+      const see100 = Math.max(0, Math.min(100, Number(document.getElementById("lab-see-100").value) || 0));
+
+      const test20 = (test50 / 50) * 20;
+      const cie50 = rep + test20;
+      const see50 = see100 / 2;
+      const combined = cie50 + see50;
+
+      const eligible = cie50 >= 20;
+      const seePass = see100 >= 35;
+      const labPass = eligible && seePass && combined >= 40;
+
+      document.getElementById("lab-calc-output").innerHTML = `
+        <div><strong>Lab CIE:</strong> Report (${rep.toFixed(1)}/30) + Test Scaled (${test20.toFixed(1)}/20) = <strong>${cie50.toFixed(1)}/50</strong></div>
+        <div style="margin-top:4px;"><strong>Lab SEE:</strong> ${see100.toFixed(1)}/100 (scaled to ${see50.toFixed(1)}/50) · <strong>Combined (CIE + Scaled SEE):</strong> <strong>${combined.toFixed(1)}/100</strong></div>
+        <div style="margin-top:6px;">
+          Eligibility (CIE ≥ 20): <strong>${eligible ? "Yes" : "No"}</strong> ·
+          SEE ≥ 35/100: <strong>${seePass ? "Yes" : "No"}</strong> ·
+          Status: <strong>${labPass ? "PASS" : "FAIL / Grade F"}</strong>
+        </div>
+      `;
+    }
+
+    document.getElementById("calc-theory-btn").addEventListener("click", calcTheory);
+    document.getElementById("calc-lab-btn").addEventListener("click", calcLab);
+
+    // Boot
+    generatePaper();
+    drawCoTracker();
+    initQuiz();
+    renderLabView("part-a");
+    renderUpdates("all");
+    calcTheory();
+    calcLab();
+  </script>
+</body>
+</html>
